@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- À MODIFIER ICI AUSSI : les robots de partage (OpenGraph) n'exécutent pas le JavaScript -->
+<title>[Prénom Nom] · Élève ingénieur en [Spécialité]</title>
+<meta name="description" content="Portfolio de [Prénom Nom], élève ingénieur en [Spécialité] à [École] : projets techniques, parcours et contact.">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="[Prénom Nom] · Élève ingénieur en [Spécialité]">
+<meta property="og:description" content="Projets techniques, parcours et contact.">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#fcfcfa;--fg:#181a19;--muted:#555a57;--line:#dcdfdc;--accent:#146356;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141716;--fg:#e8ebe9;--muted:#a3aba7;--line:#2e3532;--accent:#7ccbb8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141716;--fg:#e8ebe9;--muted:#a3aba7;--line:#2e3532;--accent:#7ccbb8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:60rem;margin:auto;padding:0 1.5rem}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--accent)}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center;padding-block:1.25rem;font-size:.9rem}
+nav strong{margin-right:auto}
+nav a{text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:.35rem .8rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.hero{padding-block:5rem 6rem}
+h1{font-size:clamp(2.6rem,8vw,4.75rem);line-height:1.05;letter-spacing:-.035em;font-weight:650;margin-bottom:1.25rem}
+.pitch{font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.45;max-width:36ch;margin-block:1.25rem}
+.muted{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{border:1px solid var(--fg);border-radius:4px;padding:.55rem 1.1rem;text-decoration:none}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+section{display:grid;grid-template-columns:12rem 1fr;gap:2rem;border-top:1px solid var(--line);padding-block:3.5rem}
+h2{font-size:1rem;font-weight:650}
+h3{font-size:1.2rem;line-height:1.35}
+ul{list-style:none}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;font-size:.9rem}
+.filters [aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.project{padding-block:1.5rem;border-bottom:1px solid var(--line)}
+.project h3 button{border:0;padding:0;text-align:left;font-weight:650;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.25em}
+.tags,.metric,.when{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem}
+.tags{display:flex;flex-wrap:wrap;gap:.25rem 1rem;color:var(--muted);margin-top:.5rem}
+.metric{color:var(--accent);margin-top:.5rem}
+.row{display:grid;grid-template-columns:9rem 1fr;gap:1rem;margin-bottom:1.75rem}
+.when{color:var(--muted);padding-top:.25rem}
+dl>div{margin-bottom:1.25rem}dt{font-weight:650}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1rem}
+.email{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1.5rem;overflow-wrap:anywhere}
+dialog{margin:auto;width:min(42rem,calc(100% - 2rem));max-height:88vh;padding:2rem;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h4{margin-top:1.5rem;font-size:1rem}
+.close{float:right;margin:0 0 1rem 1rem}
+footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.85rem}
+@media (max-width:640px){section,.row{grid-template-columns:1fr;gap:.75rem}.hero{padding-block:3rem 4rem}}
+@media print{nav,.filters,.actions,button{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="wrap">
+  <nav aria-label="Navigation principale">
+    <strong id="brand"></strong>
+    <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+    <button id="theme" type="button"></button>
+  </nav>
+  <div class="hero" id="hero"></div>
+</header>
+<main class="wrap" id="main">
+  <section id="projets" aria-labelledby="t1"><h2 id="t1">Projets sélectionnés</h2><div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    <p class="muted" id="count" aria-live="polite"></p><ul id="list"></ul></div></section>
+  <section id="parcours" aria-labelledby="t2"><h2 id="t2">Expériences et formation</h2><ul id="timeline"></ul></section>
+  <section id="competences" aria-labelledby="t3"><h2 id="t3">Compétences</h2><dl id="skills"></dl></section>
+  <section id="contact" aria-labelledby="t4"><h2 id="t4">À propos et contact</h2><div id="about"></div></section>
+</main>
+<footer class="wrap muted" id="footer"></footer>
+<dialog id="modal" aria-labelledby="m-title"></dialog>
+<noscript><p style="padding:2rem">Activez JavaScript pour afficher ce portfolio.</p></noscript>
+
+<script>
+/* ===== VOS DONNÉES : seul bloc à modifier (+ les balises meta en haut) =====
+   Un lien laissé vide ("") n'est pas affiché. */
+const PORTFOLIO_DATA = {
+  name: "[Prénom Nom]",
+  specialty: "[Spécialité]",
+  school: "[École d’ingénieurs]",
+  promo: "[Année]",
+  pitch: "[Une phrase concrète : ce que vous concevez, pour quel usage, avec quelles technologies.]",
+  availability: "Recherche un [stage de X mois / une alternance / un poste] à partir de [Mois Année]",
+  cv: "cv.pdf", // placez cv.pdf à côté de index.html
+  email: "prenom.nom@exemple.fr",
+  links: { GitHub: "https://github.com/", LinkedIn: "https://www.linkedin.com/", Scholar: "" },
+  bio: "[Trois phrases : votre domaine, le type de problèmes que vous aimez résoudre, ce que vous cherchez à apprendre.]",
+  projects: [
+    { title: "[Projet logiciel]", tags: ["Logiciel"], stack: ["[Langage]", "[Base de données]"],
+      summary: "[En une ligne : ce que fait le projet et pour qui.]",
+      result: "[Résultat mesuré : ex. latence avant → après]",
+      context: "[Cadre, durée, taille de l’équipe et votre rôle précis.]",
+      problem: "[La difficulté technique et les contraintes.]",
+      architecture: "[Les composants et la circulation des données : client → API → base.]",
+      tradeoffs: "[L’option retenue, celle écartée, et pourquoi.]",
+      links: { Repo: "https://github.com/", "Démo": "", Rapport: "" } },
+    { title: "[Projet IA / data]", tags: ["IA / data"], stack: ["[Python]", "[Bibliothèque]"],
+      summary: "[En une ligne : la tâche et les données.]",
+      result: "[Métrique du modèle comparée à une référence simple]",
+      context: "[Cadre, durée, équipe, rôle.]",
+      problem: "[Qualité des données, contraintes de calcul ou de temps.]",
+      architecture: "[Préparation → entraînement → évaluation → déploiement.]",
+      tradeoffs: "[Ex. modèle plus simple retenu pour son coût ou son interprétabilité.]",
+      links: { Repo: "https://github.com/", "Démo": "", Rapport: "rapport-ia.pdf" } },
+    { title: "[Projet embarqué]", tags: ["Systèmes", "Électronique"], stack: ["[C]", "[Microcontrôleur]"],
+      summary: "[En une ligne : le système construit.]",
+      result: "[Autonomie, précision ou temps de réponse mesuré]",
+      context: "[Cadre, durée, équipe, rôle.]",
+      problem: "[Contraintes de temps réel, d’énergie ou de coût.]",
+      architecture: "[Capteurs → microcontrôleur → bus → interface.]",
+      tradeoffs: "[Ex. interruptions plutôt que scrutation, et pourquoi.]",
+      links: { Repo: "https://github.com/", "Démo": "", Rapport: "" } }
+  ],
+  timeline: [ // du plus récent au plus ancien
+    { when: "[2026]", title: "[Poste de stage], [Entreprise]", text: "[Mission, action menée, résultat.]" },
+    { when: "[2025 – 2026]", title: "[Rôle], [Association technique]", text: "[Ce que vous avez construit ou organisé.]" },
+    { when: "[2024 – 2027]", title: "Diplôme d’ingénieur, [École]", text: "[Option, cours clés, projets d’école.]" }
+  ],
+  skills: {
+    "Développer": "[Langages et frameworks que vous utilisez vraiment]",
+    "Analyser des données": "[Bibliothèques, bases de données]",
+    "Concevoir des systèmes": "[Linux, réseaux, embarqué, CAO électronique]",
+    "Livrer et collaborer": "[Git, CI, Docker, tests]",
+    "Langues": "Français [niveau], anglais [niveau et score]"
+  }
+};
+/* ===== FIN DES DONNÉES ===== */
+
+const D = PORTFOLIO_DATA, $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const links = o => Object.entries(o).filter(([,u]) => u).map(([n,u]) =>
+  `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
+const tags = a => `<ul class="tags" aria-label="Technologies">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+
+$("brand").textContent = D.name;
+$("hero").innerHTML = `<h1>${esc(D.name)}</h1>
+<p>Élève ingénieur en ${esc(D.specialty)} à ${esc(D.school)}, promotion ${esc(D.promo)}</p>
+<p class="pitch">${esc(D.pitch)}</p><p class="muted">${esc(D.availability)}</p>
+<div class="actions"><a class="btn primary" href="#projets">Voir les projets</a>
+${D.cv ? `<a class="btn" href="${esc(D.cv)}" target="_blank">Ouvrir le CV (PDF)</a>` : ""}</div>`;
+
+function renderProjects(filter) {
+  const shown = D.projects.map((p,i) => [p,i]).filter(([p]) => filter === "Tous" || p.tags.includes(filter));
+  $("list").innerHTML = shown.map(([p,i]) => `<li class="project">
+    <h3><button type="button" data-i="${i}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+    <p>${esc(p.summary)}</p><p class="metric">${esc(p.result)}</p>${tags(p.stack)}</li>`).join("");
+  $("count").textContent = `${shown.length} projet${shown.length > 1 ? "s" : ""}. Cliquez sur un titre pour l’étude de cas.`;
+  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", b.textContent === filter));
+}
+$("filters").innerHTML = ["Tous", ...new Set(D.projects.flatMap(p => p.tags))]
+  .map(t => `<button type="button">${esc(t)}</button>`).join("");
+$("filters").onclick = e => { const b = e.target.closest("button"); if (b) renderProjects(b.textContent); };
+renderProjects("Tous");
+
+const modal = $("modal");
+$("list").onclick = e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const p = D.projects[b.dataset.i];
+  modal.innerHTML = `<button type="button" class="close">Fermer</button><h3 id="m-title">${esc(p.title)}</h3>
+  ${tags(p.stack)}
+  ${[["Contexte",p.context],["Problème",p.problem],["Architecture et solution",p.architecture],["Choix et compromis",p.tradeoffs],["Résultat",p.result]]
+    .map(([h,t]) => `<h4>${h}</h4><p>${esc(t)}</p>`).join("")}
+  <div class="links">${links(p.links)}</div>`;
+  modal.showModal();
+};
+modal.onclick = e => { if (e.target === modal || e.target.closest(".close")) modal.close(); };
+
+$("timeline").innerHTML = D.timeline.map(t => `<li class="row"><p class="when">${esc(t.when)}</p>
+  <div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div></li>`).join("");
+$("skills").innerHTML = Object.entries(D.skills).map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("about").innerHTML = `<p>${esc(D.bio)}</p>
+<div class="email"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a>
+<button type="button" id="copy">Copier l’email</button><span id="status" role="status"></span></div>
+<div class="links">${links(D.links)}</div>`;
+$("footer").textContent = `© ${new Date().getFullYear()} ${D.name}`;
+
+$("copy").onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText(D.email); ok = true; }
+  catch {
+    const t = document.createElement("textarea");
+    t.value = D.email; document.body.append(t); t.select();
+    ok = document.execCommand("copy"); t.remove(); $("copy").focus();
+  }
+  $("status").textContent = ok ? "✓ Email copié" : "Copie impossible : sélectionnez l’adresse.";
+  setTimeout(() => $("status").textContent = "", 3000);
+};
+
+const root = document.documentElement, media = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : media.matches;
+const label = () => $("theme").textContent = isDark() ? "Mode clair" : "Mode sombre";
+try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch {}
+$("theme").onclick = () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  label();
+};
+media.addEventListener("change", label);
+label();
+
+const ld = document.createElement("script");
+ld.type = "application/ld+json";
+ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Person",
+  name: D.name, email: "mailto:" + D.email, jobTitle: "Élève ingénieur",
+  affiliation: { "@type": "CollegeOrUniversity", name: D.school },
+  knowsAbout: D.specialty, sameAs: Object.values(D.links).filter(Boolean) });
+document.head.append(ld);
+</script>
+</body>
+</html>
